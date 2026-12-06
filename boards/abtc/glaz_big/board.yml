@@ -1,0 +1,11 @@
+board:
+  name: glaz_big
+  full_name: Glaz Big
+  vendor: abtc
+  revision:
+    format: letter
+    default: "B"
+    revisions:
+      - name: "B"
+  socs:
+    - name: nrf54l15
