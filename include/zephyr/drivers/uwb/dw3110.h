@@ -7,6 +7,7 @@
  * @file
  * @brief Thread-context API for a DW3110 HRP-UWB transceiver.
  * @defgroup dw3110 DW3110 raw UWB radio
+ * @ingroup io_interfaces
  * @{
  */
 #ifndef ZEPHYR_INCLUDE_DRIVERS_UWB_DW3110_H_
