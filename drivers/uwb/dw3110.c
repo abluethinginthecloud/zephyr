@@ -30,7 +30,7 @@
 LOG_MODULE_REGISTER(dw3110, CONFIG_DW3110_LOG_LEVEL);
 
 /** Device identifier observed on Glaz BIG development hardware. */
-#define DW3110_DEVICE_ID UINT32_C(0xdeca0302)
+#define DW3110_DEVICE_ID 0xdeca0302U
 /** Maximum initialization SPI frequency (Hz). */
 #define DW3110_SLOW_SPI_HZ 2000000U
 /** Maximum normal SPI frequency allowed by this driver (Hz). */
@@ -720,7 +720,8 @@ static int dw3110_tx_impl(const struct device *dev, const uint8_t *frame, size_t
 		} else if (dwt_starttx(DWT_START_TX_IMMEDIATE) != DWT_SUCCESS) {
 			ret = -EIO;
 		} else {
-			ret = dw3110_wait(data, (uint32_t)DWT_INT_TXFRS_BIT_MASK, false, timeout_ms);
+			ret = dw3110_wait(data, (uint32_t)DWT_INT_TXFRS_BIT_MASK,
+					  false, timeout_ms);
 		}
 	}
 	if (ret == 0) {
@@ -836,7 +837,7 @@ static int dw3110_info_impl(const struct device *dev, struct dw3110_info *info)
 }
 
 /** @brief Native Zephyr device's raw UWB operations. */
-static const struct dw3110_driver_api dw3110_api = {
+static DEVICE_API(dw3110, dw3110_api) = {
 	.configure = dw3110_configure_impl,
 	.tx = dw3110_tx_impl,
 	.rx = dw3110_rx_impl,

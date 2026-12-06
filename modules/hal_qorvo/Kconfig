@@ -3,3 +3,11 @@
 
 config ZEPHYR_HAL_QORVO_MODULE
 	bool
+
+# Chip selection macros consumed by the external Qorvo silicon HAL.
+config DW3000_CHIP_DW3000
+	bool
+	default y if DW3110
+
+config DW3000_CHIP_DW3720
+	bool

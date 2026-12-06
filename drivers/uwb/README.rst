@@ -14,7 +14,7 @@ interrupt and bounded waits, and keeps SPI operations in thread context.
 External HAL (proposed integration, not in the manifest)
 --------------------------------------------------------
 
-This draft uses the existing Zephyr external-module mechanism. The DW3xxx
+The driver uses the existing Zephyr external-module mechanism. The DW3xxx
 08.02.02 silicon HAL is not included in this repository. Its licence restricts
 use to Qorvo devices and must remain intact. Acceptance of that dependency
 and of the device-specific API by upstream maintainers is outstanding.
@@ -53,5 +53,6 @@ workspace for actual radio validation, adapting the public header include
 to ``<zephyr/drivers/uwb/dw3110.h>`` and avoiding the duplicate out-of-tree
 driver and binding from the Glaz support module.
 
-This draft has not been built or tested against Zephyr upstream on hardware.
-No measured ranging performance or calibrated RF settings are claimed.
+The Glaz Big reference firmware has been exercised on development
+hardware using nRF Connect SDK. The upstream integration requires
+validation with the external HAL.

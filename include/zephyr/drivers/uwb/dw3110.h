@@ -54,7 +54,7 @@ struct dw3110_info {
 };
 
 /** @brief Driver methods. Calls serialize individual operations internally. */
-struct dw3110_driver_api {
+__subsystem struct dw3110_driver_api {
 	/** Apply radio configuration after a hardware reset. */
 	int (*configure)(const struct device *dev, const struct dw3110_radio_config *config);
 	/** Send a frame and obtain its actual hardware TX timestamp. */
@@ -83,7 +83,7 @@ static inline int dw3110_configure(const struct device *dev,
 		return -ENODEV;
 	}
 
-	api = (const struct dw3110_driver_api *)dev->api;
+	api = DEVICE_API_GET(dw3110, dev);
 	return api->configure(dev, config);
 }
 
@@ -106,7 +106,7 @@ static inline int dw3110_tx(const struct device *dev, const uint8_t *frame,
 		return -ENODEV;
 	}
 
-	api = (const struct dw3110_driver_api *)dev->api;
+	api = DEVICE_API_GET(dw3110, dev);
 	return api->tx(dev, frame, length, timeout_ms, timestamp);
 }
 
@@ -132,7 +132,7 @@ static inline int dw3110_rx(const struct device *dev, uint8_t *frame,
 		return -ENODEV;
 	}
 
-	api = (const struct dw3110_driver_api *)dev->api;
+	api = DEVICE_API_GET(dw3110, dev);
 	return api->rx(dev, frame, capacity, length, timeout_ms, timestamp);
 }
 
@@ -151,7 +151,7 @@ static inline int dw3110_get_info(const struct device *dev, struct dw3110_info *
 		return -ENODEV;
 	}
 
-	api = (const struct dw3110_driver_api *)dev->api;
+	api = DEVICE_API_GET(dw3110, dev);
 	return api->get_info(dev, info);
 }
 

@@ -17,7 +17,6 @@ if(CONFIG_DW3110)
     ${hal_dir}/dwt_uwb_driver/lib/qmath/include
   )
   zephyr_library_compile_definitions(
-    CONFIG_DW3000_CHIP_DW3000=1
     CONFIG_DW3000_CHIP_DW3720=0
   )
 endif()

@@ -11,8 +11,8 @@
 };
 
 &spi22 {
-	status = "okay";
 	cs-gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;
+	status = "okay";
 
 	dw3110: uwb@0 {
 		compatible = "qorvo,dw3110";
